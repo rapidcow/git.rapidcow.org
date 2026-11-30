@@ -219,9 +219,14 @@ sub rewrite
 		# Only if we stripped something, and that was all of it,
 		# do we go to ".": an empty URI that locate itself gave us
 		# means "this page" and must be left alone.
+		my $was_index = $uri =~ m{(?:\A|/)index\.html\z}i;
 		$uri = '.' if $uri =~ s{([^/]+)\.html$}
 			{( $1 eq "index" ? "" : $1 )}eig && !length $uri;
-		$uri =~ s{(?<=\A|\/)(\.\.)?/$}{$1};
+		# A slash left by index.html is the directory's own and stays
+		# ("our/index.html" is "our/", not "our"), except after "..",
+		# which is a directory by itself.  Any other trailing slash goes.
+		$uri =~ s{/$}{}
+			unless $was_index && $uri !~ m{(?:\A|/)\.\./\z};
 	}
 	$uri;
 }
