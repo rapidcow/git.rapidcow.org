@@ -48,7 +48,7 @@ use Digest::SHA;
 
 # Definitions and options this renderer reads, exposed
 # under D and O.  Add names that your templates use here!
-my @vars = qw( A a B b c );
+my @vars = qw( A a B b c gen lib skel );
 my @opts = my ($site_url, $base_url) = qw( www/site_url www/base_url );
 
 my $cs = RdKw::I18N::CodeSets->locale;
