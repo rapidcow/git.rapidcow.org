@@ -1,17 +1,17 @@
 --- a/configure
 +++ b/configure
-@@ -156,10 +156,10 @@
- 	[ '-DR', N__('Transformation rules, from current directory'), sub { $Dd{R} } ],
- 	[ '-DF', N__('Manifest, from current directory'), sub { $Dd{F} } ],
- 	[ '-De', N__('Directory marker'), sub { $Dd{e} } ],
--	[ "-Dgen", "", sub { $Dd{gen} } ],
--	[ "-Dgitweb_base_url", "", sub { $Dd{gitweb_base_url} } ],
--	[ "-Dlib", "", sub { $Dd{lib} } ],
--	[ "-Dskel", "", sub { $Dd{skel} } ],
-+	[ "-Dgen", "Generated data directory", sub { $Dd{gen} } ],
-+	[ "-Dgitweb_base_url", "Source browser base URL", sub { $Dd{gitweb_base_url} } ],
-+	[ "-Dlib", "Library directory (CSS modules, scripts)", sub { $Dd{lib} } ],
-+	[ "-Dskel", "Template directory", sub { $Dd{skel} } ],
+@@ -196,10 +196,10 @@
+ 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
+ 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+ 	[ '-De', N__('Directory marker'), $Dd{e} ],
+-	[ "-Dgen", "", $Dd{gen} ],
+-	[ "-Dgitweb_base_url", "", $Dd{gitweb_base_url} ],
+-	[ "-Dlib", "", $Dd{lib} ],
+-	[ "-Dskel", "", $Dd{skel} ],
++	[ "-Dgen", "Generated data directory" $Dd{gen} ],
++	[ "-Dgitweb_base_url", "Source browser base URL", $Dd{gitweb_base_url} ],
++	[ "-Dlib", "Library directory (CSS modules, scripts)", $Dd{lib} ],
++	[ "-Dskel", "Template directory", $Dd{skel} ],
  );
- our @OPTHELP = (
- 	[ "-Osite_url", N__("Absolute base URL"), sub { $Od{site_url} } ],
+ our @OHELP = (
+ 	[ "-Osite_url", "", $Od{site_url} ],
