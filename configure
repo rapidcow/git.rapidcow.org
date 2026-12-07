@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url=https://github.com/rapidcow/git.rapidcow.org/ -P web -Osite_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
+# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url=https://github.com/rapidcow/git.rapidcow.org/ -P web -Owww.site_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
 #
 
 use utf8;
@@ -179,7 +179,7 @@ our %Dd = (
 	skel => "skel",
 );
 our %Od = (
-	site_url => "https://git.rapidcow.org/",
+	"www/site_url" => "https://git.rapidcow.org/",
 );
 our %DK = ();
 our %OK = ();
@@ -202,7 +202,6 @@ our @DHELP = (
 	[ "-Dskel", "Template directory", $Dd{skel} ],
 );
 our @OHELP = (
-	[ "-Osite_url", "", $Od{site_url} ],
 	[ "-Owww.base_url", N__("Host-relative base URL"), $Od{"www/base_url"} ],
 	[ "-Owww.site_url", N__("Absolute base URL"), $Od{"www/site_url"} ],
 );

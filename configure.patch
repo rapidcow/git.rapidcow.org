@@ -14,4 +14,4 @@
 +	[ "-Dskel", "Template directory", $Dd{skel} ],
  );
  our @OHELP = (
- 	[ "-Osite_url", "", $Od{site_url} ],
+ 	[ "-Owww.base_url", N__("Host-relative base URL"), $Od{"www/base_url"} ],
