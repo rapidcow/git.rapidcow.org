@@ -196,7 +196,7 @@ our @DHELP = (
 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
 	[ '-De', N__('Directory marker'), $Dd{e} ],
-	[ "-Dgen", "Generated data directory" $Dd{gen} ],
+	[ "-Dgen", "Generated data directory", $Dd{gen} ],
 	[ "-Dgitweb_base_url", "Source browser base URL", $Dd{gitweb_base_url} ],
 	[ "-Dlib", "Library directory (CSS modules, scripts)", $Dd{lib} ],
 	[ "-Dskel", "Template directory", $Dd{skel} ],

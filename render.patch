@@ -29,14 +29,14 @@
 +#
 +my @crumbs;
 +{
-+	my @seg = split m{/}, $target;
++	my @seg = split m{/}, $file;
 +	my $base = pop @seg;
 +	pop @seg if $base eq 'index.html';
 +	my @dir;
 +	for my $name (@seg) {
 +		push @dir, $name;
 +		my %c = (name => $name);
-+		-e $cs->to_fs(File::Spec->catfile($D->{a}, @dir, 'index.html'))
++		-e $cs->to_fs(File::Spec->catfile($D{a}, @dir, 'index.html'))
 +			and $c{file} = file2uri(join('/', @dir, 'index.html'));
 +		push @crumbs, \%c;
 +	}
@@ -78,7 +78,7 @@
 +	@_ == 1 or die Template::Exception->new(usage => "[% get_version(FILE) %]");
 +	my ($name) = @_;
 +	my $hash = eval {
-+		my $path = File::Spec->canonpath(subs_deps($D, $name, { strict => 1 }));
++		my $path = File::Spec->canonpath(subs_deps(\%D, $name, { strict => 1 }));
 +		my $aka = ($name eq $path) ? "" : " (aka `$name')";
 +		# (as it is, not looked for in INCLUDE_PATH)
 +		my $error;
