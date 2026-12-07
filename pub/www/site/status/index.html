@@ -4,10 +4,14 @@
  # GENERATED: gen-repos (edits will be lost)
 -%]
 [% r = {
-	'active' => 1795256505,
+	'active' => 1796155556,
 	'blurb' => 'status.rapidcow.org',
 	'branch' => 'main',
 	'branches' => [
+		{
+			'name' => 'pages-src',
+			'time' => 1795444480
+		},
 		{
 			'name' => 'main',
 			'time' => 1795255876
@@ -15,16 +19,36 @@
 		{
 			'name' => 'pages',
 			'time' => 1795255584
-		},
-		{
-			'name' => 'pages-src',
-			'time' => 1795255533
 		}
 	],
 	'desc' => 'status.rapidcow.org',
 	'desc_html' => '',
 	'dir' => 'pub/www/site',
 	'events' => [
+		{
+			'more' => 0,
+			'refs' => [
+				{
+					'kind' => 'updated',
+					'name' => 'pages-src',
+					'note' => '(+7)',
+					'type' => 'branch'
+				}
+			],
+			'time' => 1796155556
+		},
+		{
+			'more' => 0,
+			'refs' => [
+				{
+					'kind' => 'updated',
+					'name' => 'pages-src',
+					'note' => '(-1+1)',
+					'type' => 'branch'
+				}
+			],
+			'time' => 1796155534
+		},
 		{
 			'more' => 0,
 			'refs' => [
@@ -65,6 +89,6 @@
 		'subject' => 'okay, there was this other sentence',
 		'time' => 1795255876
 	},
-	'updated' => 1795266067
+	'updated' => 1796155556
 } -%]
 [% PROCESS "${D.skel}/repo.html" -%]
