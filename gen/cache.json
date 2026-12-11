@@ -1006,15 +1006,15 @@
          }
       },
       "pub/project/siteconf" : {
-         "meta" : "b077e48cca1d13b47ab59d4674bc16c76b018308",
+         "meta" : "4e6ef3f247fe1a5f3a4f595edd66c7a4042ad5e1",
          "repo" : {
-            "active" : 1796675735,
+            "active" : 1796973077,
             "blurb" : "just conf",
             "branch" : "master",
             "branches" : [
                {
                   "name" : "master",
-                  "time" : 1796675670
+                  "time" : 1796971938
                }
             ],
             "desc" : "just conf",
@@ -1027,29 +1027,11 @@
                      {
                         "kind" : "updated",
                         "name" : "master",
-                        "note" : "(+9)",
+                        "note" : "(+6)",
                         "type" : "branch"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "gengenlib/v0.01_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-l10n/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
                      }
                   ],
-                  "time" : 1796675735
+                  "time" : 1796973077
                },
                {
                   "more" : 0,
@@ -1057,83 +1039,11 @@
                      {
                         "kind" : "updated",
                         "name" : "master",
-                        "note" : "(+2)",
-                        "type" : "branch"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-redo/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     }
-                  ],
-                  "time" : 1796668512
-               },
-               {
-                  "more" : 2,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "master",
-                        "note" : "(+2)",
-                        "type" : "branch"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "gengenlib/v0.01_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-doit/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-l10n/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-ninja/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf-redo/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
-                     }
-                  ],
-                  "time" : 1796666588
-               },
-               {
-                  "more" : 0,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "master",
-                        "note" : "(+3)",
+                        "note" : "(+1)",
                         "type" : "branch"
                      }
                   ],
-                  "time" : 1796665860
-               },
-               {
-                  "more" : 0,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "master",
-                        "note" : "(+9)",
-                        "type" : "branch"
-                     }
-                  ],
-                  "time" : 1796664848
+                  "time" : 1796951350
                },
                {
                   "more" : 0,
@@ -1145,7 +1055,7 @@
                         "type" : "branch"
                      }
                   ],
-                  "time" : 1796663264
+                  "time" : 1796950616
                },
                {
                   "more" : 0,
@@ -1153,11 +1063,23 @@
                      {
                         "kind" : "updated",
                         "name" : "master",
-                        "note" : "(+10)",
+                        "note" : "(+2)",
                         "type" : "branch"
                      }
                   ],
-                  "time" : 1796660700
+                  "time" : 1796939715
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "master",
+                        "note" : "(+2)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796939014
                },
                {
                   "more" : 0,
@@ -1167,15 +1089,33 @@
                         "name" : "master",
                         "note" : "(+1)",
                         "type" : "branch"
-                     },
-                     {
-                        "kind" : "updated",
-                        "name" : "siteconf/v0.03_00",
-                        "note" : "",
-                        "type" : "tag"
                      }
                   ],
-                  "time" : 1796632335
+                  "time" : 1796937807
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "master",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796937589
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "master",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796936838
                }
             ],
             "guest_ssh" : 0,
@@ -1188,7 +1128,7 @@
             ],
             "name" : "siteconf",
             "nbranches" : 1,
-            "ntags" : 41,
+            "ntags" : 42,
             "path" : "pub/project/siteconf",
             "tags" : [
                {
@@ -1236,16 +1176,16 @@
                   "time" : 1796261899
                },
                {
-                  "name" : "engine/v0.03_00",
-                  "time" : 1794310483
+                  "name" : "siteconf-l10n/v0.00_00",
+                  "time" : 1794920092
                }
             ],
             "tip" : {
-               "sha" : "5a83ad32",
-               "subject" : "update po line offsets",
-               "time" : 1796675670
+               "sha" : "e3d4fc80",
+               "subject" : "actually these were fine, meh",
+               "time" : 1796971938
             },
-            "updated" : 1796675735
+            "updated" : 1796973400
          }
       },
       "pub/project/trivnote" : {
@@ -1724,21 +1664,45 @@
          }
       },
       "pub/www/site/foss" : {
-         "meta" : "a35cc5a516f29ce457bae03c2a4dee03fa6b2305",
+         "meta" : "d1118be104163b72f38406567d9d8d71d4566239",
          "repo" : {
-            "active" : 1796673197,
+            "active" : 1796846214,
             "blurb" : "foss.rapidcow.org",
             "branch" : "gh-pages",
             "branches" : [
                {
                   "name" : "gh-pages",
-                  "time" : 1796673183
+                  "time" : 1796846179
                }
             ],
             "desc" : "foss.rapidcow.org",
             "desc_html" : "",
             "dir" : "pub/www/site",
             "events" : [
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "gh-pages",
+                        "note" : "(+3)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796846214
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "gh-pages",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796845911
+               },
                {
                   "more" : 0,
                   "refs" : [
@@ -1810,30 +1774,6 @@
                      }
                   ],
                   "time" : 1796264641
-               },
-               {
-                  "more" : 0,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "gh-pages",
-                        "note" : "(+4)",
-                        "type" : "branch"
-                     }
-                  ],
-                  "time" : 1795979655
-               },
-               {
-                  "more" : 0,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "gh-pages",
-                        "note" : "(+8)",
-                        "type" : "branch"
-                     }
-                  ],
-                  "time" : 1795979223
                }
             ],
             "guest_ssh" : 1,
@@ -1847,29 +1787,41 @@
             "path" : "pub/www/site/foss",
             "tags" : [],
             "tip" : {
-               "sha" : "109caad",
-               "subject" : "rechecksum",
-               "time" : 1796673183
+               "sha" : "449a7cc",
+               "subject" : "restore one of the hunks for render",
+               "time" : 1796846179
             },
-            "updated" : 1796673197
+            "updated" : 1796846214
          }
       },
       "pub/www/site/git" : {
-         "meta" : "ee4ffdd768e1621738b771045155d46e8b1d449d",
+         "meta" : "4b78415df38dbfdf83a5cf2921d56e2fd53aa89d",
          "repo" : {
-            "active" : 1796673667,
+            "active" : 1796676313,
             "blurb" : "git.rapidcow.org without cgit",
             "branch" : "main",
             "branches" : [
                {
                   "name" : "main",
-                  "time" : 1796673298
+                  "time" : 1796676260
                }
             ],
             "desc" : "git.rapidcow.org without cgit",
             "desc_html" : "",
             "dir" : "pub/www/site",
             "events" : [
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796676313
+               },
                {
                   "more" : 0,
                   "refs" : [
@@ -1953,18 +1905,6 @@
                      }
                   ],
                   "time" : 1795539507
-               },
-               {
-                  "more" : 0,
-                  "refs" : [
-                     {
-                        "kind" : "updated",
-                        "name" : "main",
-                        "note" : "(+1)",
-                        "type" : "branch"
-                     }
-                  ],
-                  "time" : 1795267111
                }
             ],
             "guest_ssh" : 1,
@@ -1978,29 +1918,41 @@
             "path" : "pub/www/site/git",
             "tags" : [],
             "tip" : {
-               "sha" : "6b62d9d",
-               "subject" : "NO LOAD STATE",
-               "time" : 1796673298
+               "sha" : "d413608",
+               "subject" : "gen repo activity",
+               "time" : 1796676260
             },
-            "updated" : 1796673667
+            "updated" : 1796676313
          }
       },
       "pub/www/site/home" : {
-         "meta" : "52f6b70c766720027c252d5af14595a676631789",
+         "meta" : "167e14ffe01e404c137b99589a5d226f0888c96d",
          "repo" : {
-            "active" : 1795257474,
+            "active" : 1796684773,
             "blurb" : "www.rapidcow.org",
             "branch" : "main",
             "branches" : [
                {
                   "name" : "main",
-                  "time" : 1795256791
+                  "time" : 1796684742
                }
             ],
             "desc" : "www.rapidcow.org",
             "desc_html" : "",
             "dir" : "pub/www/site",
             "events" : [
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+5)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796684773
+               },
                {
                   "more" : 0,
                   "refs" : [
@@ -2022,11 +1974,11 @@
             "path" : "pub/www/site/home",
             "tags" : [],
             "tip" : {
-               "sha" : "f6f10de",
-               "subject" : "patch....? change?",
-               "time" : 1795256791
+               "sha" : "e9f9f4e",
+               "subject" : "replace isnull",
+               "time" : 1796684742
             },
-            "updated" : 1795260472
+            "updated" : 1796684773
          }
       },
       "pub/www/site/javadoc" : {
@@ -2468,21 +2420,69 @@
          }
       },
       "pub/www/site/old" : {
-         "meta" : "6e13de725d7d07a4dffee4d44bec1260e922a1f2",
+         "meta" : "bf882add1930cb23328716f250865a08cbb0cf27",
          "repo" : {
-            "active" : 1795260148,
+            "active" : 1796726735,
             "blurb" : "2024 rapidcow.org",
             "branch" : "main",
             "branches" : [
                {
                   "name" : "main",
-                  "time" : 1795095244
+                  "time" : 1796726538
                }
             ],
             "desc" : "2024 rapidcow.org",
             "desc_html" : "",
             "dir" : "pub/www/site",
             "events" : [
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796726735
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+13)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796697568
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+4)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796685487
+               },
+               {
+                  "more" : 0,
+                  "refs" : [
+                     {
+                        "kind" : "updated",
+                        "name" : "main",
+                        "note" : "(+1)",
+                        "type" : "branch"
+                     }
+                  ],
+                  "time" : 1796684878
+               },
                {
                   "more" : 0,
                   "refs" : [
@@ -2504,11 +2504,11 @@
             "path" : "pub/www/site/old",
             "tags" : [],
             "tip" : {
-               "sha" : "9a7d166",
-               "subject" : "update^?-upgrade",
-               "time" : 1795095244
+               "sha" : "ed835d3",
+               "subject" : "try out bleading-new feature: lexical BINDs",
+               "time" : 1796726538
             },
-            "updated" : 1795260148
+            "updated" : 1796726735
          }
       },
       "pub/www/site/preview" : {

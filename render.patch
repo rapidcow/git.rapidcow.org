@@ -1,6 +1,6 @@
 --- a/render
 +++ b/render
-@@ -44,6 +44,8 @@
+@@ -44,9 +44,11 @@
  use Template;
  use RdKw::WwW::GenGenLib::Template::Provider;
  
@@ -8,17 +8,12 @@
 +
  # Definitions and options this renderer reads, exposed
  # under D and O.  Add names that your templates use here!
- my @vars = qw( A a B b c );
-@@ -162,7 +164,7 @@
- 	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
- 	setpath => sub { $path = $_[0]; ''; },
- 	setfile => sub { $file = $_[0]; ''; },
--	locate => sub { locate(@O{qw( www/site_url www/base_url )}, $path, @_); },
-+	locate => sub { rewrite(locate(@O{qw( www/site_url www/base_url )}, $path, @_)); },
- 	# Options come as a list or, from a template, as a hash.
- 	escape => sub {
- 		my ($s, @opt) = @_;
-@@ -172,6 +174,27 @@
+-my @vars = qw( A a B b c );
++my @vars = qw( A a B b c gen lib skel gitweb_base_url );
+ my @opts = my ($site_url, $base_url) = qw( www/site_url www/base_url );
+ 
+ my $cs = RdKw::I18N::CodeSets->locale;
+@@ -238,6 +240,27 @@
  );
  
  #
@@ -46,7 +41,7 @@
  # Specify UTF-8 on both ends of Template Toolkit's I/O:
  #
  #   * ENCODING for $apath (input), as well as any fetched
-@@ -231,3 +254,49 @@
+@@ -297,3 +320,49 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!

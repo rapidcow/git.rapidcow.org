@@ -39,7 +39,7 @@ use RdKw::L10N::TextDomain ':module' => 'RdKw::WwW::SiteConf::L10N';
 
 use Getopt::Long qw( GetOptions );
 use RdKw::WwW::GenGenLib 0.01_00 qw( read_deps load_vars load_opts
-	subs_deps uproot check_have escape_dep fancify_vars );
+	subs_deps uproot check_have escape_deps fancify_vars );
 use RdKw::WwW::GenLib 0.03_00 qw( parse_base locate file2uri uri2file );
 use Template;
 use RdKw::WwW::GenGenLib::Template::Provider;
@@ -48,7 +48,7 @@ use Digest::SHA;
 
 # Definitions and options this renderer reads, exposed
 # under D and O.  Add names that your templates use here!
-my @vars = qw( A a B b c gen lib skel );
+my @vars = qw( A a B b c gen lib skel gitweb_base_url );
 my @opts = my ($site_url, $base_url) = qw( www/site_url www/base_url );
 
 my $cs = RdKw::I18N::CodeSets->locale;
@@ -92,7 +92,7 @@ my ($apath, $bpath) = @ARGV;
 foreach my $k (sort keys %varg) {
 	next if $k eq 'path' || $k eq 'file';
 	my ($top) = split m!/!, $k;
-	$top =~ /\A(?:path|file|setpath|setfile|locate|escape|D|O)\z/
+	$top =~ /\A(?:path|file|setpath|setfile|locate|escape|expand|D|O)\z/
 		and die status 0, $cs->tagmsg($prog => $cs->diag(__(
 		# HEY!  %s is the option, as -v name, and %q a built-in variable.
 		"%s: cannot set built-in variable %q"),
@@ -103,8 +103,12 @@ my %vpath = map { exists $varg{$_} ? ($_ => delete $varg{$_}) : () } qw( path fi
 # Load configuration parameters and build options,
 # so we can expose them to the template.
 my %D = load_vars($B, pick => \@vars, prog => $prog);
-my %O = load_opts($B, pick => \@opts, optional => 1, nullable => 1, prog => $prog);
-eval { parse_base(@O{$site_url, $base_url}, prog => $prog); 1; }
+my %O = load_opts($B, pick => \@opts,
+	optional => 1, nullable => 1, prog => $prog);
+eval {
+	parse_base(@O{$site_url, $base_url}, prog => $prog);
+	1;
+}
 	or die status 0, $cs->tagmsg(E => $@);
 
 #
@@ -117,8 +121,10 @@ check_have(\%D, $apath, $I{HAVE}, prog => $prog);
 my %head;
 foreach (qw( GIVE PAVE )) {
 	defined $I{$_} or next;
-	$head{$_} = subs_deps({}, $I{$_}, { on_missing => 'croak',
-		prog => $cs->diag('%#q: %s', $apath, $_) });
+	$head{$_} = subs_deps({}, $I{$_}, {
+		on_missing => 'croak',
+		prog => $cs->diag('%#q: %s', $apath, $_),
+	});
 }
 
 # The file of the page, as the source is under ${a}, ${B}/${b} or
@@ -127,7 +133,8 @@ my $implicit;
 {
 	my $real = File::Spec->canonpath($apath);
 	foreach my $root ($D{a}, "$D{B}/$D{b}", "$D{B}/$D{c}") {
-		my $rel = uproot(File::Spec->canonpath($root), $real, { native => 1 });
+		my $rel = uproot(File::Spec->canonpath($root),
+			$real, { native => 1 });
 		if (defined $rel && length $rel) {
 			$implicit = $rel;
 			last;
@@ -146,10 +153,7 @@ my $file = defined $vpath{file} ? $vpath{file}
 	: defined $head{GIVE} ? file2uri($head{GIVE}, prog => $prog)
 	: defined $implicit ? file2uri($implicit, prog => $prog)
 	: die status 0, $cs->tagmsg(E => $cs->diag(__(
-		# HEY!  Leave the ${...}s, -v, GIVE and PAVE alone.
-		'%#q should be under ${a}, ${B}/${b} or ${B}/${c}, '
-		. "or have a GIVE or PAVE, or be given -v path or -v file."),
-		$apath))
+		'cannot infer path for %q'), $apath))
 	) =~ s/\A\/+//;
 
 #
@@ -160,16 +164,78 @@ my %v = (
 	%{ fancify_vars(%varg, { prog => $prog }) },
 	D => fancify_vars(%D, { prog => $prog }),
 	O => fancify_vars(%O, { prog => $prog }),
-	path => sub { @_ ? file2uri($_[0], prog => $prog) : $path; },
-	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
-	setpath => sub { $path = $_[0]; ''; },
-	setfile => sub { $file = $_[0]; ''; },
-	locate => sub { rewrite(locate(@O{qw( www/site_url www/base_url )}, $path, @_)); },
-	# Options come as a list or, from a template, as a hash.
-	escape => sub {
-		my ($s, @opt) = @_;
-		@opt = %{ $opt[0] } if @opt == 1 && ref $opt[0] eq 'HASH';
-		escape_dep($s, @opt);
+	path => sub {# ([FILE])
+		my $me = 'path';
+		@_ <= 1 or die Template::Exception->new(
+			usage => '[% path([FILE]) %]');
+		@_ or return $path;
+		my ($file) = @_;
+		my $out;
+		eval {
+			$out = file2uri($file, prog => undef);
+			1;
+		}
+			or die Template::Exception->new($me => $@);
+		$out;
+	},
+	file => sub {# ([PATH])
+		my $me = 'file';
+		@_ <= 1 or die Template::Exception->new(
+			usage => '[% file([PATH]) %]');
+		@_ or return $file;
+		my ($uri) = @_;
+		my $out;
+		eval {
+			$out = uri2file($uri, prog => undef);
+			1;
+		}
+			or die Template::Exception->new($me => $@);
+		$out;
+	},
+	setpath => sub {# (PATH)
+		my $me = 'setpath';
+		@_ == 1 or die Template::Exception->new(
+			usage => '[% setpath(PATH) %]');
+		$path = $_[0];
+		!!0;
+	},
+	setfile => sub {# (FILE)
+		my $me = 'setfile';
+		@_ == 1 or die Template::Exception->new(
+			usage => '[% setfile(FILE) %]');
+		$file = $_[0];
+		!!0;
+	},
+	locate => sub { locate(@O{qw( www/site_url www/base_url )}, $path, @_); },
+	escape => sub {# (FILE[, unicode => 1, unicode_space => 1])
+		my $me = 'escape';
+		@_ == 1 || @_ == 2
+			or die Template::Exception->new(
+			usage => '[% escape(FILE[, options...]) %]');
+		my ($name, $kwds) = @_;
+		my %kwds = $kwds ? %$kwds : ();
+		my $out;
+		eval {
+			$out = escape_deps($name, \%kwds);
+			1;
+		}
+			or die Template::Exception->new($me => $@);
+		$out;
+	},
+	expand => sub {# (SPEC[, strict => 0, on_missing => 'vanish'])
+		my $me = 'expand';
+		@_ == 1 || @_ == 2
+			or die Template::Exception->new(
+			usage => '[% expand(SPEC[, options...]) %]');
+		my ($spec, $kwds) = @_;
+		my %kwds = $kwds ? %$kwds : ();
+		my $out;
+		eval {
+			$out = File::Spec->canonpath(subs_deps(\%D, $spec, \%kwds));
+			1;
+		}
+			or die Template::Exception->new($me => $@);
+		$out;
 	},
 );
 
