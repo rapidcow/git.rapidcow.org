@@ -319,7 +319,7 @@ sub build_repo {
 	$r{active} = $active // $r{updated};
 
 	my $perm = text($raw->{perm});
-	$r{guest_ssh} = $perm =~ /r/ ? 1 : 0;
+	$r{guest_ssh} = $perm =~ /r/ ? 0 : 0;  # never
 	return \%r;
 }
 
