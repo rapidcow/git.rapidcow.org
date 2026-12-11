@@ -52,7 +52,7 @@
 	[%- ELSE %] <a href="[% D.gitweb_base_url _ 'tree/' _ git_sha | html %]">[% git_branch | html %]</a>
 	[%- END %] &middot;
 	[%- IF git_dirty %] Read source
-	[%- ELSE %] <a href="[% D.gitweb_base_url _ 'blob/' _ git_sha _ '/' _ location | html %]">Read source</a>
+	[%- ELSE %] <a href="[% D.gitweb_base_url _ 'blob/' _ git_sha _ '/' _ path | html %]">Read source</a>
 	[%- END %]
 	[%- IF git_updated %] &middot; [% when(git_updated) %][% END %]</p>
 	<p><a href="[% locate('usage.html') %]">How to clone</a> &middot; <a href="[% locate('index.html') %]">Home</a></p>
