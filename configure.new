@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url=https://github.com/rapidcow/git.rapidcow.org/ -P web -Owww.site_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
+# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url@=https://github.com/rapidcow/git.rapidcow.org/ -P web -Owww.site_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
 #
 
 use utf8;
@@ -181,7 +181,9 @@ our %Dd = (
 our %Od = (
 	"www/site_url" => "https://git.rapidcow.org/",
 );
-our %DK = ();
+our %DK = (
+	gitweb_base_url => 1,
+);
 our %OK = ();
 
 # Help text: [ flag, description, default ]

@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url=https://github.com/rapidcow/git.rapidcow.org/ -P web -Owww.site_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
+# options: -Sa=. -Dskel=skel -Dlib=lib -Dgen=gen -Dgitweb_base_url@=https://github.com/rapidcow/git.rapidcow.org/ -P web -Owww.site_url=https://git.rapidcow.org/ -MRdKw::WwW::GenGenLib::Template::Provider
 #
 
 use utf8;
@@ -109,6 +109,12 @@ sub preset_finish
 		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
 	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
 		or die $cs->tagmsg(E => $@);
+	# skel/layout.html appends "tree/SHA" and "blob/SHA/PATH", which
+	# only GitHub's repository root URL takes as is.
+	$D->{gitweb_base_url} =~ m{\Ahttps://github\.com/[^/]+/[^/]+/\z}
+		or die status 0, $cs->tagmsg(E => $cs->diag(
+		"gitweb_base_url: %q is not https://github.com/OWNER/REPO/",
+		$D->{gitweb_base_url}));
 }
 
 BEGIN {
@@ -181,7 +187,9 @@ our %Dd = (
 our %Od = (
 	"www/site_url" => "https://git.rapidcow.org/",
 );
-our %DK = ();
+our %DK = (
+	gitweb_base_url => 1,
+);
 our %OK = ();
 
 # Help text: [ flag, description, default ]

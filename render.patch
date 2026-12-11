@@ -1,6 +1,14 @@
 --- a/render
 +++ b/render
-@@ -44,9 +44,11 @@
+@@ -2,6 +2,7 @@
+ #
+ # HAVE: render
+ # JUST-NEED: ${B}/MY/option.mk
++# JUST: ${B}/MY/var/gitweb_base_url
+ #
+ # (Note that we do not ``NEED'' MY/config.mk; doing so
+ # would declare an undesirable dependency edge that
+@@ -44,9 +45,11 @@
  use Template;
  use RdKw::WwW::GenGenLib::Template::Provider;
  
@@ -13,7 +21,7 @@
  my @opts = my ($site_url, $base_url) = qw( www/site_url www/base_url );
  
  my $cs = RdKw::I18N::CodeSets->locale;
-@@ -204,7 +206,7 @@
+@@ -204,7 +207,7 @@
  		$file = $_[0];
  		!!0;
  	},
@@ -22,12 +30,10 @@
  	escape => sub {# (FILE[, unicode => 1, unicode_space => 1])
  		my $me = 'escape';
  		@_ == 1 || @_ == 2
-@@ -236,6 +238,27 @@
- 		$out;
- 	},
+@@ -238,6 +241,27 @@
  );
-+
-+#
+ 
+ #
 +# Breadcrumbs: one per directory above the page (a page that is
 +# some/dir/index.html is `dir' itself, so that one is left out).
 +# `file' is the URI of the directory's index.html if the source
@@ -47,10 +53,12 @@
 +		push @crumbs, \%c;
 +	}
 +}
- 
- #
++
++#
  # Specify UTF-8 on both ends of Template Toolkit's I/O:
-@@ -297,3 +320,49 @@
+ #
+ #   * ENCODING for $apath (input), as well as any fetched
+@@ -297,3 +321,49 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!

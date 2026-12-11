@@ -2,6 +2,7 @@
 #
 # HAVE: render
 # JUST-NEED: ${B}/MY/option.mk
+# JUST: ${B}/MY/var/gitweb_base_url
 #
 # (Note that we do not ``NEED'' MY/config.mk; doing so
 # would declare an undesirable dependency edge that

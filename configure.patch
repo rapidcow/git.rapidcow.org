@@ -1,6 +1,19 @@
 --- a/configure
 +++ b/configure
-@@ -196,10 +196,10 @@
+@@ -109,6 +109,12 @@
+ 		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
+ 	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
+ 		or die $cs->tagmsg(E => $@);
++	# skel/layout.html appends "tree/SHA" and "blob/SHA/PATH", which
++	# only GitHub's repository root URL takes as is.
++	$D->{gitweb_base_url} =~ m{\Ahttps://github\.com/[^/]+/[^/]+/\z}
++		or die status 0, $cs->tagmsg(E => $cs->diag(
++		"gitweb_base_url: %q is not https://github.com/OWNER/REPO/",
++		$D->{gitweb_base_url}));
+ }
+ 
+ BEGIN {
+@@ -198,10 +204,10 @@
  	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
  	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
