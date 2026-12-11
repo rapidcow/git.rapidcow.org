@@ -1,6 +1,7 @@
 MY/
 Makefile
 /site/
+/temp/
 *.old
 *.orig
 *.rej
